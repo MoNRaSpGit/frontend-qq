@@ -8,13 +8,22 @@ type AdminDiscountPageProps = {
   onGuardado: (config: QqDiscountConfig) => void;
 };
 
+function toRows(config: QqDiscountConfig): CodeRow[] {
+  const all = [{ code: config.code, percentage: config.percentage }, ...(config.extraCodes ?? [])];
+  return Array.from({ length: MAX_CODES }, (_, i) => all[i] ?? { code: "", percentage: 10 });
+}
+
 // Codigo de descuento (28/09/2026, pedido explicito): el admin carga el
 // codigo (ej "qqweb"), el porcentaje (entero 1-10) y si esta habilitado
 // o no. Si esta deshabilitado, el carrito ni muestra el input para el
 // cliente final -- ver CartDrawer.tsx.
+// 23/11/2026: hasta 5 codigos (uno por vendedor). El WhatsApp lleva el codigo
+// usado, asi el dueño sabe de quien fue la venta. Cada codigo con su porcentaje.
+const MAX_CODES = 5;
+type CodeRow = { code: string; percentage: number };
+
 export function AdminDiscountPage({ token, onGuardado }: AdminDiscountPageProps) {
-  const [code, setCode] = useState("");
-  const [percentage, setPercentage] = useState(10);
+  const [rows, setRows] = useState<CodeRow[]>(() => Array.from({ length: MAX_CODES }, () => ({ code: "", percentage: 10 })));
   const [enabled, setEnabled] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -25,8 +34,7 @@ export function AdminDiscountPage({ token, onGuardado }: AdminDiscountPageProps)
     getDiscountConfig()
       .then((config) => {
         if (cancelled) return;
-        setCode(config.code);
-        setPercentage(config.percentage);
+        setRows(toRows(config));
         setEnabled(config.enabled);
         setLoadError(null);
       })
@@ -43,16 +51,23 @@ export function AdminDiscountPage({ token, onGuardado }: AdminDiscountPageProps)
   }, []);
 
   async function handleGuardar() {
-    if (enabled && !code.trim()) {
-      toast.error("Ingresá un código antes de habilitarlo.");
+    const filled = rows.map((row) => ({ code: row.code.trim(), percentage: row.percentage })).filter((row) => row.code);
+    if (enabled && filled.length === 0) {
+      toast.error("Ingresá al menos un código antes de habilitarlo.");
+      return;
+    }
+    const lower = filled.map((row) => row.code.toLowerCase());
+    if (new Set(lower).size !== lower.length) {
+      toast.error("Hay códigos repetidos: cada vendedor tiene que tener uno distinto.");
       return;
     }
 
     setIsSaving(true);
     try {
-      const saved = await updateDiscountConfig(token, { code: code.trim(), percentage, enabled });
-      setCode(saved.code);
-      setPercentage(saved.percentage);
+      // El primero lleno es el principal; el resto, extra.
+      const [main, ...extra] = filled.length ? filled : [{ code: "", percentage: 10 }];
+      const saved = await updateDiscountConfig(token, { code: main.code, percentage: main.percentage, enabled, extraCodes: extra });
+      setRows(toRows(saved));
       setEnabled(saved.enabled);
       onGuardado(saved);
       toast.success("Código de descuento actualizado.");
@@ -74,29 +89,35 @@ export function AdminDiscountPage({ token, onGuardado }: AdminDiscountPageProps)
 
       {!loadError && !isLoading ? (
         <div className="qq-discount-form">
-          <label className="qq-field">
-            <span>Código</span>
-            <input
-              type="text"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              placeholder="Ej: qqweb"
-              disabled={isSaving}
-            />
-          </label>
+          <p className="qq-hint">Un código por vendedor: cuando alguien compra con uno, el código sale en el mensaje de WhatsApp y así sabés de quién fue la venta. Dejá vacío el que no uses.</p>
 
-          <label className="qq-field">
-            <span>Porcentaje de descuento</span>
-            <input
-              type="number"
-              min={1}
-              max={10}
-              step={1}
-              value={percentage}
-              onChange={(event) => setPercentage(Number(event.target.value))}
-              disabled={isSaving}
-            />
-          </label>
+          {rows.map((row, index) => (
+            <div className="qq-discount-code-row" key={index}>
+              <label className="qq-field">
+                <span>Código {index + 1}</span>
+                <input
+                  type="text"
+                  value={row.code}
+                  onChange={(event) => setRows((current) => current.map((item, i) => (i === index ? { ...item, code: event.target.value } : item)))}
+                  placeholder={index === 0 ? "Ej: RH" : "Vacío = sin usar"}
+                  maxLength={40}
+                  disabled={isSaving}
+                />
+              </label>
+              <label className="qq-field qq-discount-percent">
+                <span>% desc.</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={10}
+                  step={1}
+                  value={row.percentage}
+                  onChange={(event) => setRows((current) => current.map((item, i) => (i === index ? { ...item, percentage: Number(event.target.value) } : item)))}
+                  disabled={isSaving}
+                />
+              </label>
+            </div>
+          ))}
 
           <div className="qq-field">
             <span>¿Mostrar el código en el carrito?</span>

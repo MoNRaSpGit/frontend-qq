@@ -2,7 +2,7 @@ import { useState } from "react";
 import { getCartCount, getCartTotalsByCurrency, type QqCartItem } from "../qq.cart";
 import { reportWhatsAppCheckout } from "../qq.client";
 import { trackEvent } from "../qq.track";
-import { applyDiscount, isValidDiscountCode } from "../qq.discount";
+import { applyDiscount, findDiscountCode } from "../qq.discount";
 import { getBillingSuffix, getBillingType, getVariantPrice, hasAnyPrice, QQ_PRICE_VARIANT_LABELS, type QqPriceVariant } from "../qq.pricing";
 import { buildCartWhatsAppMessage, buildWhatsAppHref } from "../qq.whatsapp";
 import type { QqDiscountConfig } from "../qq.types";
@@ -37,15 +37,17 @@ export function CartDrawer({ items, onCerrar, onCambiarCantidad, onQuitar, onVac
   // tecla, para no marcar error mientras la persona todavia esta
   // escribiendo.
   const [codigoInput, setCodigoInput] = useState("");
-  const [codigoAplicado, setCodigoAplicado] = useState(false);
+  const [descuentoAplicado, setDescuentoAplicado] = useState<{ code: string; percentage: number } | null>(null);
+  const codigoAplicado = descuentoAplicado !== null;
   const [codigoError, setCodigoError] = useState(false);
 
   function handleAplicarCodigo() {
-    if (discountConfig && isValidDiscountCode(codigoInput, discountConfig.code)) {
-      setCodigoAplicado(true);
+    const found = discountConfig ? findDiscountCode(codigoInput, discountConfig) : null;
+    if (found) {
+      setDescuentoAplicado(found);
       setCodigoError(false);
     } else {
-      setCodigoAplicado(false);
+      setDescuentoAplicado(null);
       setCodigoError(true);
     }
   }
@@ -128,7 +130,7 @@ export function CartDrawer({ items, onCerrar, onCambiarCantidad, onQuitar, onVac
                     {codigoAplicado ? "Aplicado" : "Aplicar"}
                   </button>
                 </div>
-                {codigoAplicado ? <p className="qq-cart-discount-ok">Código aplicado: {discountConfig.percentage}% de descuento.</p> : null}
+                {codigoAplicado ? <p className="qq-cart-discount-ok">Código aplicado: {descuentoAplicado?.percentage}% de descuento.</p> : null}
                 {codigoError ? <p className="qq-cart-discount-error">Ese código no es válido.</p> : null}
               </div>
             ) : null}
@@ -137,10 +139,10 @@ export function CartDrawer({ items, onCerrar, onCambiarCantidad, onQuitar, onVac
               {totals.map((total) => (
                 <div key={total.currency + total.billing} className="qq-cart-total-line">
                   <span>{total.billing === "one_time" ? "Total pago único" : "Total mensual"}</span>
-                  {codigoAplicado && discountConfig ? (
+                  {descuentoAplicado ? (
                     <span className="qq-cart-total-with-discount">
                       <span className="qq-cart-total-original">${total.total.toFixed(0)}</span>
-                      <strong>${applyDiscount(total.total, discountConfig.percentage).toFixed(0)} {getBillingSuffix(total.billing)}</strong>
+                      <strong>${applyDiscount(total.total, descuentoAplicado.percentage).toFixed(0)} {getBillingSuffix(total.billing)}</strong>
                     </span>
                   ) : (
                     <strong>${total.total.toFixed(0)} {getBillingSuffix(total.billing)}</strong>
@@ -157,7 +159,7 @@ export function CartDrawer({ items, onCerrar, onCambiarCantidad, onQuitar, onVac
               href={buildWhatsAppHref(
                 buildCartWhatsAppMessage(
                   items,
-                  codigoAplicado && discountConfig ? { code: discountConfig.code, percentage: discountConfig.percentage } : undefined
+                  descuentoAplicado ?? undefined
                 )
               )}
               target="_blank"

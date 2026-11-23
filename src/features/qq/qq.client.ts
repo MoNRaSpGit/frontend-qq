@@ -247,7 +247,7 @@ export async function getDiscountConfig() {
   return data.item;
 }
 
-export async function updateDiscountConfig(token: string, payload: { code: string; percentage: number; enabled: boolean }) {
+export async function updateDiscountConfig(token: string, payload: { code: string; percentage: number; enabled: boolean; extraCodes: { code: string; percentage: number }[] }) {
   const response = await fetch(buildUrl("/qq/discount-config"), {
     method: "PATCH",
     headers: { "Content-Type": "application/json", ...authHeaders(token) },

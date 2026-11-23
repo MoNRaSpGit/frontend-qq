@@ -10,6 +10,15 @@ export function isValidDiscountCode(input: string, configuredCode: string): bool
   return input.trim().toLowerCase() === normalizedConfigured;
 }
 
+// 23/11/2026: hay varios codigos (uno por vendedor). Devuelve el que coincide
+// (sin distinguir mayusculas) con su porcentaje, o null si ninguno.
+export function findDiscountCode(input: string, config: { code: string; percentage: number; extraCodes?: { code: string; percentage: number }[] }): { code: string; percentage: number } | null {
+  const typed = input.trim().toLowerCase();
+  if (!typed) return null;
+  const candidates = [{ code: config.code, percentage: config.percentage }, ...(config.extraCodes ?? [])];
+  return candidates.find((candidate) => candidate.code.trim() && candidate.code.trim().toLowerCase() === typed) ?? null;
+}
+
 export function applyDiscount(total: number, percentage: number): number {
   return Math.round(total * (1 - percentage / 100));
 }

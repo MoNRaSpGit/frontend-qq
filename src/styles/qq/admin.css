@@ -304,3 +304,18 @@
   .qq-visits-cards { grid-template-columns: 1fr; }
   .qq-visits-hero b { font-size: 2.6rem; }
 }
+
+/* Codigos de descuento (23/11/2026): codigo + porcentaje en una sola fila. */
+.qq-discount-code-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.qq-discount-code-row .qq-field {
+  flex: 1;
+}
+
+.qq-discount-code-row .qq-discount-percent {
+  flex: 0 0 90px;
+}
