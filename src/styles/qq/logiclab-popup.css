@@ -83,3 +83,54 @@
     transform: scaleX(0);
   }
 }
+
+/* En el celular es una franjita de una linea (27/11/2026, pedido explicito:
+   el cartel grande abrumaba). En la PC queda igual. */
+@media (max-width: 600px) {
+  .qq-ll-popup {
+    left: 10px;
+    right: 10px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    border-radius: 14px;
+  }
+
+  .qq-ll-popup-link {
+    gap: 10px;
+    min-height: 50px;
+    padding: 8px 44px 10px 10px;
+  }
+
+  .qq-ll-popup-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .qq-ll-popup-text {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .qq-ll-popup-text > span:not(.qq-ll-popup-cta) {
+    display: none;
+  }
+
+  .qq-ll-popup-link strong {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+
+  .qq-ll-popup-cta {
+    white-space: nowrap;
+  }
+
+  .qq-ll-popup-close {
+    top: 50%;
+    right: 2px;
+    transform: translateY(-50%);
+  }
+}

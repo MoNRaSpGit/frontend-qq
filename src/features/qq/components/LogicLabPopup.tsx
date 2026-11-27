@@ -5,8 +5,8 @@ import "../../../styles/qq/logiclab-popup.css";
 // pop-up de streaming). Entra por la derecha a los 8 s, se cierra solo a los
 // 10 s o con la cruz. Sale cada vez que se abre o se recarga la pagina. El
 // link lleva ?ref=qq.
-// DESACTIVADO por ahora (27/11/2026, pedido explicito). Para prenderlo: true.
-const POPUP_ACTIVE: boolean = false;
+// Para apagarlo: false.
+const POPUP_ACTIVE: boolean = true;
 const DELAY_MS = 8000;
 const VISIBLE_MS = 10000;
 
