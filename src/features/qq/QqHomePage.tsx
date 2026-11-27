@@ -481,9 +481,11 @@ export function QqHomePage() {
 
       <Footer />
 
-      {/* Quien llega desde Logic Lab no lo ve (ya nos conoce), ni el admin. */}
-      {view === "catalogo" && !isAdmin && !getReferralCode() ? (
-        <LogicLabPopup blocked={showCart || showAuthModal || selectedProduct !== null || cartItems.length > 0} />
+      {/* Sale siempre (pedido 27/11/2026), salvo al admin o con una ventana
+          abierta. Quien vino de Logic Lab vuelve sin la marca "ref=qq": sigue
+          siendo derivado de ellos. */}
+      {view === "catalogo" && !isAdmin ? (
+        <LogicLabPopup fromLogicLab={getReferralCode() !== null} blocked={showCart || showAuthModal || selectedProduct !== null} />
       ) : null}
 
       {selectedProduct ? (

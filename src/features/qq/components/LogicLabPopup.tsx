@@ -11,8 +11,8 @@ const VISIBLE_MS = 10000;
 // Una vez por apertura: sin esto volveria a salir al cerrar cada ventana.
 let shownThisLoad = false;
 
-// blocked: hay carrito o una ventana abierta; no se muestra encima.
-export function LogicLabPopup({ blocked }: { blocked: boolean }) {
+// blocked: hay una ventana abierta; no se muestra encima.
+export function LogicLabPopup({ blocked, fromLogicLab }: { blocked: boolean; fromLogicLab: boolean }) {
   const [visible, setVisible] = useState(false);
 
   // Volver con la flecha "atras" restaura la pagina sin recargarla.
@@ -54,7 +54,7 @@ export function LogicLabPopup({ blocked }: { blocked: boolean }) {
       <button type="button" className="qq-ll-popup-close" onClick={() => setVisible(false)} aria-label="Cerrar aviso">
         ✕
       </button>
-      <a className="qq-ll-popup-link" href="https://logiclabuy.com/?ref=qq" target="_blank" rel="noopener" onClick={() => setVisible(false)}>
+      <a className="qq-ll-popup-link" href={fromLogicLab ? "https://logiclabuy.com/" : "https://logiclabuy.com/?ref=qq"} target="_blank" rel="noopener" onClick={() => setVisible(false)}>
         <strong>¿Tenés un negocio?&nbsp;💼</strong>
         <span>Desarrollamos sistemas a medida.</span>
         <span className="qq-ll-popup-cta">Ver ›</span>
