@@ -3,39 +3,43 @@ import "../../../styles/qq/logiclab-popup.css";
 
 // Aviso de Logic Lab (27/11/2026, pedido explicito: el cruce inverso del
 // pop-up de streaming). Entra por la derecha a los 8 s, se cierra solo a los
-// 10 s o con la cruz, una vez por visita. El link lleva ?ref=qq.
-const SEEN_KEY = "qq-logiclab-popup";
+// 10 s o con la cruz. Sale cada vez que se abre o se recarga la pagina. El
+// link lleva ?ref=qq.
 const DELAY_MS = 8000;
 const VISIBLE_MS = 10000;
 
-function alreadySeen() {
-  try {
-    return window.sessionStorage.getItem(SEEN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
+// Una vez por apertura: sin esto volveria a salir al cerrar cada ventana.
+let shownThisLoad = false;
 
 // blocked: hay carrito o una ventana abierta; no se muestra encima.
 export function LogicLabPopup({ blocked }: { blocked: boolean }) {
   const [visible, setVisible] = useState(false);
+
+  // Volver con la flecha "atras" restaura la pagina sin recargarla.
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    function handlePageShow(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      shownThisLoad = false;
+      setVisible(false);
+      setRound((value) => value + 1);
+    }
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
   useEffect(() => {
     if (blocked) {
       setVisible(false);
       return;
     }
-    if (alreadySeen()) return;
+    if (shownThisLoad) return;
     const timeoutId = window.setTimeout(() => {
+      shownThisLoad = true;
       setVisible(true);
-      try {
-        window.sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {
-        // Sin almacenamiento puede volver a salir en otra apertura.
-      }
     }, DELAY_MS);
     return () => window.clearTimeout(timeoutId);
-  }, [blocked]);
+  }, [blocked, round]);
 
   useEffect(() => {
     if (!visible) return;
