@@ -15,10 +15,24 @@
   animation: qq-ll-popup-in 0.4s ease;
 }
 
-.qq-ll-popup-link {
+.qq-ll-popup-text {
   display: grid;
   gap: 4px;
-  padding: 16px 40px 18px 16px;
+}
+
+.qq-ll-popup-logo {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.qq-ll-popup-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px 18px 14px;
   color: inherit;
   text-decoration: none;
   font-size: 14px;

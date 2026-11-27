@@ -55,9 +55,12 @@ export function LogicLabPopup({ blocked, fromLogicLab }: { blocked: boolean; fro
         ✕
       </button>
       <a className="qq-ll-popup-link" href={fromLogicLab ? "https://logiclabuy.com/" : "https://logiclabuy.com/?ref=qq"} target="_blank" rel="noopener" onClick={() => setVisible(false)}>
-        <strong>¿Tenés un negocio?&nbsp;💼</strong>
-        <span>Desarrollamos sistemas a medida.</span>
-        <span className="qq-ll-popup-cta">Ver ›</span>
+        <img className="qq-ll-popup-logo" src={`${import.meta.env.BASE_URL}logoLogicLab.png`} alt="Logic Lab" width={60} height={60} />
+        <span className="qq-ll-popup-text">
+          <strong>¿Tenés un negocio?&nbsp;💼</strong>
+          <span>Desarrollamos sistemas a medida.</span>
+          <span className="qq-ll-popup-cta">Ver ›</span>
+        </span>
       </a>
       <span className="qq-ll-popup-timer" aria-hidden="true" />
     </aside>
