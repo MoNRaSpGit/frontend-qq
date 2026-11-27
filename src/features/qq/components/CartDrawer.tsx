@@ -2,6 +2,7 @@ import { useState } from "react";
 import { getCartCount, getCartTotalsByCurrency, type QqCartItem } from "../qq.cart";
 import { reportWhatsAppCheckout } from "../qq.client";
 import { trackEvent } from "../qq.track";
+import { getReferralCode } from "../qq.referral";
 import { applyDiscount, findDiscountCode } from "../qq.discount";
 import { getBillingSuffix, getBillingType, getVariantPrice, hasAnyPrice, QQ_PRICE_VARIANT_LABELS, type QqPriceVariant } from "../qq.pricing";
 import { buildCartWhatsAppMessage, buildWhatsAppHref } from "../qq.whatsapp";
@@ -54,7 +55,10 @@ export function CartDrawer({ items, onCerrar, onCambiarCantidad, onQuitar, onVac
 
   function handleWhatsAppClick() {
     reportWhatsAppCheckout(items);
-    trackEvent("whatsapp_click", { label: "carrito" });
+    // Si vino derivado, se anota tambien que llevaba el carrito.
+    const detalle = items.map((item) => `${item.product.name} x${item.quantity}`).join(", ");
+    const total = totals.map(({ currency, total }) => `${currency === "USD" ? "U$S" : "$"}${total.toFixed(0)}`).join(" + ");
+    trackEvent("whatsapp_click", { label: getReferralCode() ? `carrito ${total}: ${detalle}` : "carrito" });
     window.setTimeout(onCompraEnviada, CLEAR_AFTER_CHECKOUT_MS);
   }
 

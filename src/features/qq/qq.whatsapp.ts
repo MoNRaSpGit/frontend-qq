@@ -1,5 +1,6 @@
 import { getCartTotalsByCurrency, type QqCartItem } from "./qq.cart";
 import { applyDiscount } from "./qq.discount";
+import { getReferralCode } from "./qq.referral";
 import { getBillingSuffix, getBillingType, getVariantPrice, hasAnyPrice, QQ_PRICE_VARIANT_LABELS } from "./qq.pricing";
 
 // Numero real del cliente (19/09/2026: se cambia a 098 856 076, pedido
@@ -17,7 +18,10 @@ export function toWhatsAppNumber(raw: string): string {
 export const QQ_WHATSAPP_NUMBER = toWhatsAppNumber(WHATSAPP_RAW_NUMBER);
 
 export function buildWhatsAppHref(message: string): string {
-  return `https://wa.me/${QQ_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  // Marca de venta derivada (ver qq.referral.ts): quien vende ve de donde vino.
+  const ref = getReferralCode();
+  const text = ref ? `${message}\n\n✳️ Ref: ${ref}` : message;
+  return `https://wa.me/${QQ_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 // Arma el mensaje ya "engatillado" con los productos del carrito -- pedido

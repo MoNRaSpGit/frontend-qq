@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "../../shared/config/api";
+import { getReferralCode } from "./qq.referral";
 
 // Contador de visitas y recorrido (30/10/2026, pedido explicito: "algo
 // invisible, que no pida una cookie ni nada... si es el administrador, ni lo
@@ -28,10 +29,14 @@ export function setTrackingEnabled(value: boolean) {
 export function trackEvent(event: QqTrackEvent, extra?: { productId?: number; label?: string }) {
   if (!enabled) return;
   try {
+    // Solo visita y WhatsApp llevan la marca: en los productos partiria el
+    // ranking de "mas vistos" que ve el admin.
+    const ref = event === "visit" || event === "whatsapp_click" ? getReferralCode() : null;
+    const label = ref ? `[${ref}] ${extra?.label ?? ""}`.trim() : extra?.label;
     void fetch(`${API_BASE_URL}/api/v1/qq/events/track`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ visitorId, event, productId: extra?.productId, label: extra?.label?.slice(0, 120) }),
+      body: JSON.stringify({ visitorId, event, productId: extra?.productId, label: label?.slice(0, 120) }),
       keepalive: true
     }).catch(() => {});
   } catch {
