@@ -29,6 +29,8 @@ import { ProductCard } from "./components/ProductCard";
 import { ProductDetailModal } from "./components/ProductDetailModal";
 import { ProductFormModal } from "./components/ProductFormModal";
 import { Footer } from "./components/Footer";
+import { LogicLabPopup } from "./components/LogicLabPopup";
+import { getReferralCode } from "./qq.referral";
 import { getGenreForCategory, setQqGenres, useQqGenres, type QqGenreKey } from "./qq.genres";
 import { AdminCategoriesPage } from "./components/AdminCategoriesPage";
 import { type QqPriceVariant } from "./qq.pricing";
@@ -478,6 +480,11 @@ export function QqHomePage() {
       )}
 
       <Footer />
+
+      {/* Quien llega desde Logic Lab no lo ve (ya nos conoce), ni el admin. */}
+      {view === "catalogo" && !isAdmin && !getReferralCode() ? (
+        <LogicLabPopup blocked={showCart || showAuthModal || selectedProduct !== null || cartItems.length > 0} />
+      ) : null}
 
       {selectedProduct ? (
         <ProductDetailModal

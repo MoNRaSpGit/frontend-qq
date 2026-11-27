@@ -7,7 +7,7 @@ import { toWhatsAppNumber } from "../qq.whatsapp";
 const LOGICLAB_WHATSAPP_RAW = "092 945 696";
 const LOGICLAB_WHATSAPP_NUMBER = toWhatsAppNumber(LOGICLAB_WHATSAPP_RAW);
 const LOGICLAB_WHATSAPP_HREF = `https://wa.me/${LOGICLAB_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hola! Vi el catalogo y quiero consultar por un sistema para mi negocio."
+  "Hola! Vi el catalogo y quiero consultar por un sistema para mi negocio.\n\n✳️ Ref: QQ"
 )}`;
 
 // Pie de pagina con nuestra propaganda (14/10/2026). Tercera vuelta
