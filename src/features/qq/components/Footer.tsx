@@ -26,7 +26,7 @@ export function Footer() {
     <footer className="qq-footer">
       <a href={webHref} target="_blank" rel="noopener" className="qq-footer-credit">
         <img src={`${import.meta.env.BASE_URL}logoLogicLab.png`} alt="" className="qq-footer-logo" />
-        <span>Web desarrollada por Logic Lab · ¿Querés un sistema para tu negocio?{"00a0"}›</span>
+        <span>Web desarrollada por Logic Lab · ¿Querés un sistema para tu negocio?&nbsp;›</span>
       </a>
       <span className="qq-footer-divider" aria-hidden="true" />
       <a href={LOGICLAB_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="qq-footer-whatsapp" aria-label="Escribir a Logic Lab por WhatsApp">
