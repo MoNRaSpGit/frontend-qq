@@ -29,8 +29,6 @@ import { ProductCard } from "./components/ProductCard";
 import { ProductDetailModal } from "./components/ProductDetailModal";
 import { ProductFormModal } from "./components/ProductFormModal";
 import { Footer } from "./components/Footer";
-import { LogicLabPopup } from "./components/LogicLabPopup";
-import { getReferralCode } from "./qq.referral";
 import { getGenreForCategory, setQqGenres, useQqGenres, type QqGenreKey } from "./qq.genres";
 import { AdminCategoriesPage } from "./components/AdminCategoriesPage";
 import { type QqPriceVariant } from "./qq.pricing";
@@ -480,13 +478,6 @@ export function QqHomePage() {
       )}
 
       <Footer />
-
-      {/* Sale siempre (pedido 27/11/2026), salvo al admin o con una ventana
-          abierta. Quien vino de Logic Lab vuelve sin la marca "ref=qq": sigue
-          siendo derivado de ellos. */}
-      {view === "catalogo" && !isAdmin ? (
-        <LogicLabPopup fromLogicLab={getReferralCode() !== null} blocked={showCart || showAuthModal || selectedProduct !== null} />
-      ) : null}
 
       {selectedProduct ? (
         <ProductDetailModal

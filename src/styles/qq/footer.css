@@ -3,7 +3,9 @@
    junto, alineado a la derecha. Sin copyright, sin chip con fondo. */
 .qq-footer {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 10px;
   margin-top: auto;
   padding: 14px 20px;
   border-top: 1px solid var(--color-border);
@@ -13,10 +15,12 @@
 .qq-footer-credit {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  min-height: 44px;
   color: var(--color-text-muted);
   text-decoration: none;
   font-size: 12.5px;
+  line-height: 1.35;
   transition: color 0.15s ease;
 }
 
@@ -26,8 +30,9 @@
 
 .qq-footer-logo {
   display: block;
-  height: 20px;
+  height: 22px;
   width: auto;
+  flex-shrink: 0;
   border-radius: 4px;
 }
 
@@ -40,4 +45,13 @@
 .qq-footer-whatsapp-icon {
   color: #25d366;
   flex-shrink: 0;
+}
+
+.qq-footer-whatsapp {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
 }
