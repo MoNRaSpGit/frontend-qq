@@ -383,3 +383,20 @@
 .qq-business {
   margin-bottom: 84px;
 }
+
+/* Formulario de producto (04/12/2026): reglas de la imagen y aviso si no es cuadrada. */
+.qq-image-rules {
+  line-height: 1.4;
+}
+
+.qq-image-warning {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(230, 179, 37, 0.12);
+  border: 1px solid rgba(230, 179, 37, 0.5);
+  color: #f3d27a;
+  font-weight: 700;
+  line-height: 1.35;
+}

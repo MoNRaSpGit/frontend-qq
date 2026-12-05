@@ -33,6 +33,8 @@ export function ProductFormModal({ token, product, onCancelar, onGuardado, onPro
   const [pendingImageDataUri, setPendingImageDataUri] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
+  // 04/12/2026: aviso (no bloquea) si la imagen elegida no es cuadrada.
+  const [imageWarning, setImageWarning] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   // Fotos extra (otros angulos) -- solo al editar, porque necesitan el id del producto.
   const MAX_GALLERY = 5;
@@ -77,6 +79,17 @@ export function ProductFormModal({ token, product, onCancelar, onGuardado, onPro
     if (!file) return;
 
     try {
+      setImageWarning("");
+      const url = URL.createObjectURL(file);
+      const probe = new Image();
+      probe.onload = () => {
+        const { naturalWidth: w, naturalHeight: h } = probe;
+        if (w > 0 && h > 0 && Math.abs(w / h - 1) > 0.05) {
+          setImageWarning(`⚠️ Esta imagen no es cuadrada (${w} × ${h}): en la tarjeta va a quedar con franjas negras. Mejor recortala 1:1 y subila de nuevo.`);
+        }
+        URL.revokeObjectURL(url);
+      };
+      probe.src = url;
       const resized = await resizeImageFile(file);
       setPendingImageDataUri(resized);
       setImagePreview(resized);
@@ -170,7 +183,10 @@ export function ProductFormModal({ token, product, onCancelar, onGuardado, onPro
                 {imagePreview ? "Cambiar imagen" : "Elegir imagen"}
               </button>
             </div>
-            <small>Se ajusta sola al tamaño de la tarjeta -- no hace falta subir algo pesado.</small>
+            <small className="qq-image-rules">
+              <b>Reglas de la imagen:</b> cuadrada (1:1), por ejemplo 1080 × 1080 · logo o portada centrada · fondo oscuro con el color de la marca · poco texto (el nombre y el precio ya salen abajo).
+            </small>
+            {imageWarning ? <small className="qq-image-warning">{imageWarning}</small> : null}
           </label>
 
           {isEditing ? (
