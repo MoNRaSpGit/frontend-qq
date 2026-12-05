@@ -330,10 +330,10 @@
 }
 
 .qq-business-seal img {
-  /* 04/12/2026: solo el cerebro (blanco, sin el recuadro), se ve entero en chico. */
-  height: 24px;
-  width: 24px;
-  object-fit: contain;
+  /* 04/12/2026: logo con su recuadro dorado, recortado justo al recuadro. */
+  height: 44px;
+  width: auto;
+  border-radius: 4px;
 }
 
 @media (min-width: 900px) {
