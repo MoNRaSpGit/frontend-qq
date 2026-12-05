@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BEST_SELLERS_COUNT, BUSINESS_CATEGORY_KEY, getCategoryIcon } from "../qq.catalog";
 import { getReferralCode } from "../qq.referral";
 import { trackEvent } from "../qq.track";
-import { buildWhatsAppHref } from "../qq.whatsapp";
+import { buildWhatsAppHref, toWhatsAppNumber } from "../qq.whatsapp";
 import type { QqGenre } from "../qq.genres";
 import type { QqProduct } from "../qq.types";
 import { ProductCard } from "./ProductCard";
@@ -15,7 +15,9 @@ import { ProductCard } from "./ProductCard";
 // Medios de pago para "Cómo comprar": los mismos que muestra el banner de QQ (04/12/2026).
 const PAYMENT_METHODS: string[] = ["Prex", "Abitab", "Redpagos", "Mercado Pago", "Binance", "Visa", "Mastercard"];
 
-const BUSINESS_WHATSAPP_HREF = buildWhatsAppHref("Hola! Tengo un negocio y quiero consultar por una página web o un sistema de gestión de ventas.");
+// 04/12/2026: va a NUESTRO WhatsApp (Logic Lab) y el mensaje dice solo "Hola"
+// (sin Ref a la vista). Que vino de QQ lo vemos en Movimientos (whatsapp_click "para tu negocio").
+const BUSINESS_WHATSAPP_HREF = `https://wa.me/${toWhatsAppNumber("092 945 696")}?text=${encodeURIComponent("Hola")}`;
 const FLOATING_WHATSAPP_HREF = buildWhatsAppHref("Hola! Quiero consultar por una cuenta/perfil.");
 
 function sectionId(key: string) {
