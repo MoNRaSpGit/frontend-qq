@@ -26,6 +26,7 @@ import { ClientFormModal } from "./components/ClientFormModal";
 import { Header } from "./components/Header";
 import { MiniCart, type QqLastAdded } from "./components/MiniCart";
 import { ProductCard } from "./components/ProductCard";
+import { scrollToCategory, Storefront } from "./components/Storefront";
 import { ProductDetailModal } from "./components/ProductDetailModal";
 import { ProductFormModal } from "./components/ProductFormModal";
 import { Footer } from "./components/Footer";
@@ -327,8 +328,11 @@ export function QqHomePage() {
             // estabamos en catalogo (no hacia falta navegar a ningun
             // lado), pero en Productos/Carrusel/Clientes el filtro
             // quedaba aplicado sin que se viera nada.
-            setSelectedGenre(genre);
+            // 04/12/2026: con los estantes, elegir una categoria baja hasta su estante.
             setView("catalogo");
+            setQuery("");
+            setSelectedGenre(null);
+            if (genre) window.setTimeout(() => scrollToCategory(genre), 60);
           }}
           activeView={view}
           onInicio={handleInicio}
@@ -353,6 +357,11 @@ export function QqHomePage() {
         {view === "catalogo" && !isCarouselLoading ? (
           <div className="qq-carousel-wrap">
             <Carousel images={carouselSlides} />
+          </div>
+        ) : view === "catalogo" ? (
+          // 04/12/2026: mientras carga, una banda de color (no negro ni vacio).
+          <div className="qq-carousel-wrap" aria-hidden="true">
+            <div className="qq-carousel-viewport qq-carousel-placeholder" />
           </div>
         ) : null}
       </div>
@@ -429,28 +438,17 @@ export function QqHomePage() {
               </button>
             </form>
 
-            {/* Pedido de un cliente (30/10/2026): las categorias tambien a
-                la vista, en una fila prolija abajo del buscador (el
-                desplegable "Categorías" del header queda igual). */}
-            <div className="qq-genre-row" role="group" aria-label="Filtrar por categoría">
-              <button
-                type="button"
-                className={selectedGenre === null ? "qq-chip is-active" : "qq-chip"}
-                onClick={() => setSelectedGenre(null)}
-              >
-                Todos
-              </button>
-              {qqGenres.map((genre) => (
-                <button
-                  type="button"
-                  key={genre.key}
-                  className={selectedGenre === genre.key ? "qq-chip is-active" : "qq-chip"}
-                  onClick={() => setSelectedGenre(genre.key)}
-                >
-                  {genre.label}
+            {/* 04/12/2026: los botones chicos de categoria se reemplazan por los
+                cuadros grandes de abajo (Storefront). En el filtro ("Ver todo")
+                queda un boton para volver al inicio. */}
+            {selectedGenre ? (
+              <div className="qq-genre-row">
+                <button type="button" className="qq-chip" onClick={() => setSelectedGenre(null)}>
+                  ← Volver al inicio
                 </button>
-              ))}
-            </div>
+                <span className="qq-chip is-active">{qqGenres.find((genre) => genre.key === selectedGenre)?.label ?? "Categoría"}</span>
+              </div>
+            ) : null}
           </div>
 
           <main className="qq-main">
@@ -468,11 +466,25 @@ export function QqHomePage() {
               </p>
             ) : null}
 
-            <div className="qq-grid">
-              {visibleProducts.map((product) => (
-                <ProductCard key={product.id} product={product} onClick={handleOpenProduct} />
-              ))}
-            </div>
+            {/* Inicio por estantes (04/12/2026): sin busqueda ni filtro se ve la
+                vidriera ordenada por categoria; buscando o en "Ver todo", la grilla. */}
+            {!error && !isLoading && !query.trim() && !selectedGenre ? (
+              <Storefront
+                products={products}
+                genres={qqGenres}
+                onOpenProduct={handleOpenProduct}
+                onSeeAll={(key) => {
+                  setSelectedGenre(key);
+                  window.scrollTo({ top: searchRowRef.current ? searchRowRef.current.getBoundingClientRect().top + window.scrollY - 80 : 0, behavior: "smooth" });
+                }}
+              />
+            ) : (
+              <div className="qq-grid">
+                {visibleProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} onClick={handleOpenProduct} />
+                ))}
+              </div>
+            )}
           </main>
         </>
       )}

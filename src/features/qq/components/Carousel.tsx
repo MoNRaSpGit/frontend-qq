@@ -40,12 +40,13 @@ export function Carousel({ images }: CarouselProps) {
     <div className="qq-carousel" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
       <div className="qq-carousel-viewport">
         <div className="qq-carousel-track" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
-          {images.map((image) => (
+          {images.map((image, index) => (
             <div className="qq-carousel-slide" key={image.key}>
               <picture>
                 {/* Mismo corte que el @media del celular en carousel.css (640px). */}
                 {image.srcDesktop ? <source media="(min-width: 641px)" srcSet={image.srcDesktop} /> : null}
-                <img src={image.src} alt="" loading="lazy" />
+                {/* 04/12/2026: la primera enseguida (no lazy), para que el banner no arranque vacio. */}
+                <img src={image.src} alt="" loading={index === 0 ? "eager" : "lazy"} />
               </picture>
             </div>
           ))}

@@ -37,7 +37,9 @@ export function buildCartWhatsAppMessage(
   const lines = items.map((item) => {
     const subtitle = item.quantity > 1 ? ` x${item.quantity}` : "";
     const priced = hasAnyPrice(item.product);
-    const variantLabel = priced ? ` (${QQ_PRICE_VARIANT_LABELS[item.variant]})` : "";
+    // 04/12/2026: si el nombre ya dice "(Perfil)", no repetirlo.
+    const variantText = QQ_PRICE_VARIANT_LABELS[item.variant];
+    const variantLabel = priced && !item.product.name.toLowerCase().includes(`(${variantText.toLowerCase()}`) ? ` (${variantText})` : "";
     const suffix = ` ${getBillingSuffix(getBillingType(item.product))}`;
     return `- ${item.product.name}${variantLabel}${subtitle} ($${getVariantPrice(item.product, item.variant).toFixed(0)}${suffix})`;
   });
