@@ -73,9 +73,13 @@ export function Storefront({ products, genres, onOpenProduct, onSeeAll }: Storef
       <div className="qq-tiles" ref={tilesRef} role="navigation" aria-label="Categorías">
         {byCategory.map(({ genre, items }) => (
           <button type="button" key={genre.key} className="qq-tile" onClick={() => goTo(genre.key)}>
-            <span className="qq-tile-icon" aria-hidden="true">
-              {getCategoryIcon(genre.key)}
-            </span>
+            {genre.imageUrl ? (
+              <img className="qq-tile-img" src={genre.imageUrl} alt="" loading="lazy" />
+            ) : (
+              <span className="qq-tile-icon" aria-hidden="true">
+                {getCategoryIcon(genre.key)}
+              </span>
+            )}
             <span className="qq-tile-name">{genre.label}</span>
             <span className="qq-tile-count">{items.length}</span>
           </button>
@@ -85,7 +89,7 @@ export function Storefront({ products, genres, onOpenProduct, onSeeAll }: Storef
       <div className={showStickyBar ? "qq-sticky-cats is-visible" : "qq-sticky-cats"} aria-hidden={!showStickyBar}>
         {byCategory.map(({ genre }) => (
           <button type="button" key={genre.key} className="qq-sticky-chip" tabIndex={showStickyBar ? 0 : -1} onClick={() => goTo(genre.key)}>
-            <span aria-hidden="true">{getCategoryIcon(genre.key)}</span> {genre.label}
+            {genre.imageUrl ? <img className="qq-sticky-img" src={genre.imageUrl} alt="" /> : <span aria-hidden="true">{getCategoryIcon(genre.key)}</span>} {genre.label}
           </button>
         ))}
       </div>

@@ -318,6 +318,21 @@ export async function deleteCategory(token: string, id: number) {
   await readJson<{ ok: boolean }>(response);
 }
 
+// Imagen de la categoria (04/12/2026): poner/cambiar y sacar (vuelve el icono).
+export async function setCategoryImage(token: string, id: number, dataUri: string) {
+  const response = await fetch(buildUrl(`/qq/categories/${id}/image`), {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...authHeaders(token) },
+    body: JSON.stringify({ dataUri })
+  });
+  await readJson<{ imageUrl: string }>(response);
+}
+
+export async function clearCategoryImage(token: string, id: number) {
+  const response = await fetch(buildUrl(`/qq/categories/${id}/image`), { method: "DELETE", headers: authHeaders(token) });
+  await readJson<{ ok: boolean }>(response);
+}
+
 // Fotos extra del producto (17/11/2026): devuelven el producto actualizado.
 export async function addProductGalleryImage(token: string, productId: number, dataUri: string) {
   const response = await fetch(buildUrl(`/qq/products/${productId}/gallery`), {

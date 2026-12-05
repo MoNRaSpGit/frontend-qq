@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react";
 // administrador y se carga del servidor (setQqGenres). La key es lo que se
 // guarda en cada producto y NUNCA cambia: solo se cambia el nombre visible.
 export type QqGenreKey = string;
-export type QqGenre = { id?: number; key: QqGenreKey; label: string };
+// imageUrl (04/12/2026): imagen propia de la categoria; sin imagen, el icono.
+export type QqGenre = { id?: number; key: QqGenreKey; label: string; imageUrl?: string | null };
 
 // Respaldo mientras el servidor no responde (lista original del 15/09/2026).
 export const DEFAULT_QQ_GENRES: QqGenre[] = [
