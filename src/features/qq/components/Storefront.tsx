@@ -169,7 +169,7 @@ export function Storefront({ products, genres, onOpenProduct, onSeeAll }: Storef
               <WhatsAppIcon size={18} /> Consultar por WhatsApp
             </a>
             <a href={logicLabHref} target="_blank" rel="noopener" className="qq-business-seal">
-              <img src={`${import.meta.env.BASE_URL}logoLogicLab.png`} alt="" />
+              <img src={`${import.meta.env.BASE_URL}logoLogicLabIcon.png`} alt="" />
               Desarrollado por Logic Lab
             </a>
           </div>

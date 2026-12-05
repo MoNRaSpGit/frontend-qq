@@ -330,8 +330,10 @@
 }
 
 .qq-business-seal img {
-  height: 22px;
-  width: auto;
+  /* 04/12/2026: solo el cerebro (blanco, sin el recuadro), se ve entero en chico. */
+  height: 24px;
+  width: 24px;
+  object-fit: contain;
 }
 
 @media (min-width: 900px) {
@@ -375,4 +377,9 @@
 .qq-genre-row span.qq-chip {
   display: inline-flex;
   align-items: center;
+}
+
+/* Sin pie (04/12/2026): aire abajo para que el WhatsApp flotante no tape el recuadro. */
+.qq-business {
+  margin-bottom: 84px;
 }

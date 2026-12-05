@@ -29,7 +29,6 @@ import { ProductCard } from "./components/ProductCard";
 import { scrollToCategory, Storefront } from "./components/Storefront";
 import { ProductDetailModal } from "./components/ProductDetailModal";
 import { ProductFormModal } from "./components/ProductFormModal";
-import { Footer } from "./components/Footer";
 import { getGenreForCategory, setQqGenres, useQqGenres, type QqGenreKey } from "./qq.genres";
 import { AdminCategoriesPage } from "./components/AdminCategoriesPage";
 import { type QqPriceVariant } from "./qq.pricing";
@@ -489,7 +488,7 @@ export function QqHomePage() {
         </>
       )}
 
-      <Footer />
+      {/* 04/12/2026: sin pie de pagina (lo de Logic Lab ya esta en "Para tu negocio"). */}
 
       {selectedProduct ? (
         <ProductDetailModal
