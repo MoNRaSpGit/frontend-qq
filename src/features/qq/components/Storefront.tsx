@@ -17,7 +17,9 @@ const PAYMENT_METHODS: string[] = ["Prex", "Abitab", "Redpagos", "Mercado Pago",
 
 // 04/12/2026: va a NUESTRO WhatsApp (Logic Lab) y el mensaje dice solo "Hola"
 // (sin Ref a la vista). Que vino de QQ lo vemos en Movimientos (whatsapp_click "para tu negocio").
-const BUSINESS_WHATSAPP_HREF = `https://wa.me/${toWhatsAppNumber("092 945 696")}?text=${encodeURIComponent("Hola")}`;
+// 07/12/2026: mensaje de inicio algo mas armado (antes solo "Hola"); termina en "..." para que siga escribiendo.
+const BUSINESS_WHATSAPP_MESSAGE = "Hola! Vi el catálogo de QQ y me gustaría saber más sobre tener algo así para mi negocio...";
+const BUSINESS_WHATSAPP_HREF = `https://wa.me/${toWhatsAppNumber("092 945 696")}?text=${encodeURIComponent(BUSINESS_WHATSAPP_MESSAGE)}`;
 const FLOATING_WHATSAPP_HREF = buildWhatsAppHref("Hola! Quiero consultar por una cuenta/perfil.");
 
 function sectionId(key: string) {
