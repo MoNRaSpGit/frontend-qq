@@ -5,8 +5,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { QqHomePage } from "./features/qq/QqHomePage";
 import { AppUpdateNotice } from "./shared/components/AppUpdateNotice";
 import "./styles/global.css";
-// Simulacion de "fuera de servicio" (07/12/2026). Para sacarla: borrar esta linea.
-import "./fueraDeServicio";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
