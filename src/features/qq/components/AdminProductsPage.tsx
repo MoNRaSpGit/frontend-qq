@@ -2,6 +2,7 @@ import { useState } from "react";
 import { getProductImageSrc } from "../qq.client";
 import { getBillingSuffix, getBillingType, getPriceLines } from "../qq.pricing";
 import type { QqProduct } from "../qq.types";
+import { BEST_SELLERS_COUNT } from "../qq.catalog";
 
 type AdminProductsPageProps = {
   products: QqProduct[];
@@ -73,18 +74,34 @@ export function AdminProductsPage({ products, isLoading, error, onNuevo, onEdita
         </button>
       </div>
 
-      <p className="qq-hint">Cambiá el número de posición de una tarjeta para moverla -- la que estaba en ese lugar pasa al de ella.</p>
+      <p className="qq-hint">Tocá la estrella ⭐ para poner o sacar un producto de "Más vendidos" (entran {BEST_SELLERS_COUNT}). El número de la izquierda cambia el orden.</p>
 
       {error ? <p className="qq-error qq-error--center">{error}</p> : null}
       {!error && isLoading ? <p className="qq-hint">Cargando...</p> : null}
       {!error && !isLoading && products.length === 0 ? <p className="qq-hint">Todavía no cargaste ningún producto.</p> : null}
 
       <div className="qq-admin-list">
-        {sortedProducts.map((product) => {
+        {sortedProducts.map((product, index) => {
           const imageSrc = getProductImageSrc(product);
+          // Estrella (15/12/2026): "Más vendidos" = los primeros del orden.
+          // Prender = pasa al último lugar de los destacados (sale el que
+          // estaba ahí); apagar = pasa al primer lugar fuera de los destacados.
+          const isBestSeller = index < BEST_SELLERS_COUNT;
+          const starTarget = isBestSeller ? sortedProducts[BEST_SELLERS_COUNT] : sortedProducts[BEST_SELLERS_COUNT - 1];
           return (
             <div className="qq-admin-row" key={product.id}>
               <PositionInput product={product} onReordenar={onReordenar} />
+
+              <button
+                type="button"
+                className={`qq-admin-star${isBestSeller ? " qq-admin-star--on" : ""}`}
+                onClick={() => starTarget && onReordenar(product, starTarget.position)}
+                disabled={!starTarget}
+                title={isBestSeller ? "Sacar de Más vendidos" : "Poner en Más vendidos"}
+                aria-label={isBestSeller ? "Sacar de Más vendidos" : "Poner en Más vendidos"}
+              >
+                {isBestSeller ? "★" : "☆"}
+              </button>
 
               <div className="qq-admin-row-media">
                 {imageSrc ? <img src={imageSrc} alt={product.name} /> : <span className="qq-admin-row-media-empty">Sin imagen</span>}

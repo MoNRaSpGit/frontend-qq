@@ -48,6 +48,28 @@
   background: rgba(30, 30, 34, 0.9);
 }
 
+/* Estrella de "Más vendidos" (15/12/2026). */
+.qq-admin-star {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qq-admin-star--on {
+  color: #f5c518;
+}
+
+.qq-admin-star:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 /* Orden manual del catalogo (16/09/2026). */
 .qq-admin-position-input {
   flex-shrink: 0;
